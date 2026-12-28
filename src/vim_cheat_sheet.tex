@@ -1,11 +1,14 @@
 \documentclass[landscape,11pt]{article}
 \usepackage[utf8]{inputenc}
-\usepackage[margin=1cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1cm,includefoot]{geometry}
 \usepackage{multicol}
-\usepackage[dvipsnames]{xcolor}
+\usepackage{xcolor}
 \usepackage{helvet}
 \renewcommand{\familydefault}{\sfdefault}
+\usepackage[varqu]{zi4}
 \usepackage{tabularx}
+\usepackage{booktabs}
 \usepackage{tcolorbox}
 \usepackage{microtype}
 \usepackage{fancyhdr}
@@ -13,77 +16,98 @@
 \hypersetup{hidelinks}
 \urlstyle{same}
 
-\definecolor{footgray}{gray}{0.35}
+% One color per concept
+\definecolor{inkcolor}{RGB}{28,39,54}
+\definecolor{mutedcolor}{RGB}{96,108,124}
+\definecolor{motioncolor}{RGB}{38,115,70}
+\definecolor{objectcolor}{RGB}{173,90,0}
+\definecolor{operatorcolor}{RGB}{180,45,45}
+\definecolor{visualcolor}{RGB}{0,98,178}
+\definecolor{combocolor}{RGB}{122,60,150}
+\definecolor{toolcolor}{RGB}{80,94,112}
+\definecolor{patterncolor}{RGB}{28,39,54}
+\colorlet{accent}{inkcolor}
 
 \setlength{\parindent}{0pt}
-\setlength{\columnsep}{1cm}
+\setlength{\columnsep}{0.8cm}
+\setlength{\tabcolsep}{4pt}
+\setlength{\aboverulesep}{1.5pt}
+\setlength{\belowrulesep}{2pt}
+\renewcommand{\arraystretch}{1.12}
 
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0.2pt}
 \setlength{\footskip}{16pt}
-\fancyfoot[R]{\footnotesize\color{footgray} \url{https://github.com/atarantino/cheatsheets}}
+\fancyfoot[R]{\footnotesize\color{mutedcolor} \url{https://github.com/atarantino/cheatsheets}}
+
+% \vimsection{color}{number}{title}{subtitle}
+\newcommand{\vimsection}[4]{%
+  \par\addvspace{9pt}\colorlet{accent}{#1}%
+  {\large\bfseries\color{accent}#2\enspace #3}%
+  \hfill{\footnotesize\color{mutedcolor}#4}\par\nobreak\vspace{4pt}%
+}
+\newtcolorbox{tipbox}[1]{
+  colback=#1!5, colframe=#1!25, boxrule=0.4pt, arc=3pt,
+  boxsep=0pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+  before skip=6pt, after skip=0pt, fontupper=\footnotesize\color{inkcolor}
+}
 
 \begin{document}
-\begin{center}
-{\Huge \textbf{VIM MOTIONS + OPERATORS CHEAT SHEET}}\\[5mm]
-\end{center}
+\color{inkcolor}
+{\LARGE\bfseries Vim Motions + Operators Cheat Sheet}\hfill
+{\small\color{mutedcolor}Operator + motion = edit}\par
+\vspace{5pt}{\hrule height 1.2pt}\vspace{4pt}
 
-\begin{multicols}{2}
+\begin{multicols}{3}
+\raggedcolumns
+\raggedright
+\footnotesize
 
-\section*{\textcolor{OliveGreen}{1. MOTIONS — Moving Through Text}}
-Motions define \textbf{where} an operation acts. Combine them with operators to create powerful editing commands.
-
-\renewcommand{\arraystretch}{1.1}
-\begin{tabularx}{\linewidth}{@{}>{\ttfamily}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\vimsection{motioncolor}{1}{Motions}{Moving Through Text}
+Motions define \textbf{where} an operation acts. Combine them with operators to create powerful editing commands.\par\vspace{3pt}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\color{accent}}ll>{\raggedright\arraybackslash}X@{}}
 \normalfont\textbf{Motion} & \textbf{Action} & \textbf{Example}\\
-\hline
-h / l & Move left / right & \texttt{3l} — move 3 chars right\\
-j / k & Down / up line & \texttt{5j} — move 5 lines down\\
-w / b & Next / previous word & \texttt{2w} — jump 2 words forward\\
-0 / \$ & Start / end of line & \texttt{\$} — end of current line\\
-f\{x\} & Find char right & \texttt{f(} — jump to next "("\\
-t\{x\} & Until char (right) & \texttt{t(} — stop before "("\\
+\midrule
+h / l & Move left / right & \texttt{3l}\enspace 3 chars right\\
+j / k & Down / up line & \texttt{5j}\enspace 5 lines down\\
+w / b & Next / previous word & \texttt{2w}\enspace 2 words forward\\
+0 / \$ & Start / end of line & \texttt{\$}\enspace end of current line\\
+f\{x\} & Find char right & \texttt{f(}\enspace jump to next ``(''\\
+t\{x\} & Until char (right) & \texttt{t(}\enspace stop before ``(''\\
 F\{x\}/T\{x\} & Backward find/until & \texttt{F[}, \texttt{T(}\\
-; / , & Repeat last f/F/t/T & \texttt{;} — next match\\
-\% & Matching bracket/brace & \texttt{\%} — move to opposite pair\\
+; / , & Repeat last f/F/t/T & \texttt{;}\enspace next match\\
+\% & Matching bracket/brace & \texttt{\%}\enspace to opposite pair\\
 8j & Move 8 lines down &  \\
 \end{tabularx}
-\renewcommand{\arraystretch}{1}
 
-\vspace{2mm}
-\begin{tcolorbox}[colback=OliveGreen!8, colframe=OliveGreen, boxsep=2pt, arc=1pt, fontupper=\small\itshape]
+\begin{tipbox}{motioncolor}
 Tip: Motions can take counts — use numbers to repeat them quickly.
-\end{tcolorbox}
+\end{tipbox}
 
-\section*{\textcolor{YellowOrange}{2. TEXT OBJECTS — Acting on Chunks}}
-Text objects define \textbf{semantic areas} inside or around words, quotes, or blocks.
-
-\renewcommand{\arraystretch}{1.1}
-\begin{tabularx}{\linewidth}{@{}>{\ttfamily}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\vimsection{objectcolor}{2}{Text Objects}{Acting on Chunks}
+Text objects define \textbf{semantic areas} inside or around words, quotes, or blocks.\par\vspace{3pt}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\color{accent}}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
 \normalfont\textbf{Text Object} & \textbf{Action} & \textbf{Example}\\
-\hline
-iw / iW & Inside word / WORD & \texttt{viw} — select a word\\
+\midrule
+iw / iW & Inside word / WORD & \texttt{viw}\enspace select a word\\
 ip / ap & Inside / around paragraph & \texttt{dap}, \texttt{dip}\\
-i" & Inside quotes & \texttt{ci"} — change quoted text\\
-i( / a( & Inside / around parentheses & \texttt{di(}, \texttt{da()}\\
-i\{\} & Inside braces & \texttt{ci\{\}}\\
+i" & Inside quotes & \texttt{ci"}\enspace change quoted text\\
+i( / a( & Inside / around parentheses & \texttt{di(}, \texttt{da(}\\
+i\{ & Inside braces & \texttt{ci\{}\\
 \end{tabularx}
-\renewcommand{\arraystretch}{1}
 
-\vspace{2mm}
-\begin{tcolorbox}[colback=YellowOrange!8, colframe=YellowOrange, boxsep=2pt, arc=1pt, fontupper=\small\itshape]
-"Inside" excludes delimiters — "Around" includes them.
-\end{tcolorbox}
+\begin{tipbox}{objectcolor}
+``Inside'' excludes delimiters — ``Around'' includes them.
+\end{tipbox}
 
-\section*{\textcolor{BrickRed}{3. OPERATORS — What You Do}}
-Operators define \textbf{the action}. Combine them with motions or text objects.
-
-\renewcommand{\arraystretch}{1.1}
-\begin{tabularx}{\linewidth}{@{}>{\ttfamily}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\columnbreak
+\vimsection{operatorcolor}{3}{Operators}{What You Do}
+Operators define \textbf{the action}. Combine them with motions or text objects.\par\vspace{3pt}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\color{accent}}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
 \normalfont\textbf{Operator} & \textbf{Purpose} & \textbf{Example}\\
-\hline
+\midrule
 d & Delete & \texttt{dj}\\
 c & Change (delete + insert) & \texttt{ct(}\\
 y & Yank (copy) & \texttt{yiw}\\
@@ -92,76 +116,65 @@ p & Paste & \texttt{p}\\
 = & Auto-indent & \texttt{=\%}\\
 . & Repeat last change & \texttt{.}\\
 \end{tabularx}
-\renewcommand{\arraystretch}{1}
 
-\vspace{2mm}
-\begin{tcolorbox}[colback=BrickRed!8, colframe=BrickRed, boxsep=2pt, arc=1pt, fontupper=\small]
+\begin{tipbox}{operatorcolor}
 \textbf{The core pattern:} \texttt{OPERATOR + MOTION}\\[1mm]
 Examples: \texttt{d2w} (delete two words), \texttt{y\$} (copy to EOL), \texttt{c\}} (change to end of paragraph).
-\end{tcolorbox}
+\end{tipbox}
 
-\section*{\textcolor{RoyalBlue}{4. VISUAL + CLIPBOARD BASICS}}
-\renewcommand{\arraystretch}{1.1}
-\begin{tabularx}{\linewidth}{@{}>{\ttfamily}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\vimsection{visualcolor}{4}{Visual + Clipboard Basics}{}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\color{accent}}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
 \normalfont\textbf{Command} & \textbf{What It Does} & \textbf{Example}\\
-\hline
-v & Visual (character) & \texttt{vaw} — select a word\\
-V & Visual (line) & \texttt{V\%} — select full block\\
-"+y & Yank to system clipboard & \texttt{"+yy} — copy line globally\\
+\midrule
+v & Visual (character) & \texttt{vaw}\enspace select a word\\
+V & Visual (line) & \texttt{V\%}\enspace select full block\\
+"+y & Yank to system clipboard & \texttt{"+yy}\enspace copy line globally\\
 p & Paste after cursor & \texttt{p}\\
-<leader> & Custom prefix (e.g. \texttt{<Space>}) & \texttt{<Space>y} — custom yank\\
+<leader> & Custom prefix (e.g. \texttt{<Space>}) & \texttt{<Space>y}\enspace custom yank\\
 \end{tabularx}
-\renewcommand{\arraystretch}{1}
 
-\vspace{2mm}
-\begin{tcolorbox}[colback=RoyalBlue!8, colframe=RoyalBlue, boxsep=2pt, arc=1pt, fontupper=\small\itshape]
-Vim's "registers" keep multiple clipboards: unnamed, system (\texttt{+}), or numbered.
-\end{tcolorbox}
+\begin{tipbox}{visualcolor}
+Vim's ``registers'' keep multiple clipboards: unnamed, system (\texttt{+}), or numbered.
+\end{tipbox}
 
-\section*{\textcolor{Purple}{5. EXAMPLE COMBOS}}
-\renewcommand{\arraystretch}{1.1}
-\begin{tabularx}{\linewidth}{@{}>{\ttfamily}l>{\raggedright\arraybackslash}X@{}}
+\columnbreak
+\vimsection{combocolor}{5}{Example Combos}{}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\color{accent}}l>{\raggedright\arraybackslash}X@{}}
 \normalfont\textbf{Command} & \textbf{Effect}\\
-\hline
+\midrule
 ci( & Change inside parentheses\\
 yiw & Yank word under cursor\\
 dap & Delete entire paragraph\\
 8j   & Move eight lines down\\
 V\%y & Select whole code block and copy\\
 \end{tabularx}
-\renewcommand{\arraystretch}{1}
 
-\vspace{2mm}
-\begin{tcolorbox}[colback=Purple!8, colframe=Purple, boxsep=2pt, arc=1pt, fontupper=\small\itshape]
+\begin{tipbox}{combocolor}
 Editing feels like combos — motions are your movement, operators your attacks!
-\end{tcolorbox}
+\end{tipbox}
 
-\section*{\textcolor{Gray}{6. COOL CONCEPTS \& TOOLS}}
-\renewcommand{\arraystretch}{1.1}
+\vimsection{toolcolor}{6}{Cool Concepts \& Tools}{}
 \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
 \textbf{Feature} & \textbf{Purpose / Benefit}\\
-\hline
+\midrule
 Relative line numbers & Show line distance for fast jumps (\texttt{8j}, \texttt{11k})\\
 Quickfix list (\texttt{:copen}) & Review all matches or LSP references\\
-Macros (\texttt{q a … q}) & Record/replay edits (\texttt{@a})\\
-Harpoon plugin & Quick "sticky file" switching \\
+Macros (\texttt{qa}\,…\,\texttt{q}) & Record/replay edits (\texttt{@a})\\
+Harpoon plugin & Quick ``sticky file'' switching \\
 Leader key mappings & Custom shortcuts for frequent actions\\
 Registers & Separate internal and system clipboards\\
 \end{tabularx}
-\renewcommand{\arraystretch}{1}
 
-\vspace{2mm}
-\begin{tcolorbox}[colback=Gray!15, colframe=Gray, boxsep=2pt, arc=1pt, fontupper=\small\itshape]
+\begin{tipbox}{toolcolor}
 Tip: You can automate repetitive changes using macros or quickfix navigation.
-\end{tcolorbox}
+\end{tipbox}
 
-\section*{\textcolor{Black}{7. QUICK PATTERNS TO REMEMBER}}
-\renewcommand{\arraystretch}{1.1}
-\begin{tabularx}{\linewidth}{@{}>{\ttfamily}l>{\raggedright\arraybackslash}X@{}}
+\vimsection{patterncolor}{7}{Quick Patterns To Remember}{}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\color{accent}}l>{\raggedright\arraybackslash}X@{}}
 \normalfont\textbf{Pattern} & \textbf{Meaning}\\
-\hline
+\midrule
 OPERATOR + MOTION & Perform action over motion range\\
-vi\{\} & Visual select inside braces\\
+vi\{ & Visual select inside braces\\
 di" & Delete inside quotes\\
 dap & Delete paragraph\\
 yiw, yaw & Yank word (inside / around)\\
@@ -169,9 +182,6 @@ yiw, yaw & Yank word (inside / around)\\
 :copen & Open quickfix window\\
 . & Repeat last edit\\
 \end{tabularx}
-\renewcommand{\arraystretch}{1}
-
-\vfill
 
 \end{multicols}
 \end{document}
