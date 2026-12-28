@@ -20,20 +20,21 @@
 \urlstyle{same}
 
 % Define colors
-\definecolor{sectioncolor}{RGB}{41,128,185}
-\definecolor{windowscolor}{RGB}{0,120,215}
-\definecolor{macoscolor}{RGB}{0,120,215}
+\definecolor{inkcolor}{RGB}{28,39,54}
+\definecolor{mutedcolor}{RGB}{96,108,124}
+\definecolor{sectioncolor}{RGB}{0,98,178}
+\definecolor{windowscolor}{RGB}{0,98,178}
+\definecolor{macoscolor}{RGB}{0,98,178}
 \definecolor{devcolor}{RGB}{75,75,75}
-\definecolor{footgray}{gray}{0.35}
 
 % Custom section formatting
 \usepackage{titlesec}
 \titleformat{\section}
-  {\large\bfseries\color{sectioncolor}}
+  {\large\bfseries\color{inkcolor}}
   {}
   {0em}
   {}
-\titlespacing*{\section}{0pt}{0.25em}{0.15em}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
 
 \titleformat{\subsection}
   {\normalsize\bfseries\color{sectioncolor}}
@@ -48,33 +49,41 @@
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0.2pt}
 \setlength{\footskip}{16pt}
-\fancyfoot[R]{\footnotesize\color{footgray} \url{https://github.com/atarantino/cheatsheets}}
+\fancyfoot[R]{\footnotesize\color{mutedcolor} \url{https://github.com/atarantino/cheatsheets}}
 
 % Adjust spacing
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0.15em}
+\setlength{\parskip}{0pt}
 \setlength{\columnsep}{0.7cm}
 
 % Compact list settings
 \setlist{noitemsep, topsep=0pt, partopsep=0pt, parsep=0pt}
 
-% Compact tcolorbox settings
+% Cards: soft tint, hairline border, fixed gaps
 \tcbset{
-    boxsep=1pt,
-    left=2pt,
-    right=2pt,
-    top=2pt,
-    bottom=2pt,
-    arc=2pt
+  card/.style={
+    colback=#1!4, colframe=#1!22, boxrule=0.4pt, arc=3pt,
+    boxsep=0pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+    before skip=0pt, after skip=6pt,
+    fontupper=\footnotesize\color{inkcolor}
+  }
 }
+\newtcolorbox{windowsbox}{card=windowscolor}
+\newtcolorbox{macbox}{card=macoscolor}
+\newtcolorbox{devbox}{card=devcolor}
+\newtcolorbox{corebox}{card=sectioncolor}
 
-% Define named box styles
-\newtcolorbox{windowsbox}{colback=windowscolor!10, colframe=windowscolor, fontupper=\footnotesize}
-\newtcolorbox{macbox}{colback=macoscolor!10, colframe=macoscolor, fontupper=\footnotesize}
-\newtcolorbox{devbox}{colback=devcolor!10, colframe=devcolor, fontupper=\footnotesize}
-\newtcolorbox{corebox}{colback=sectioncolor!12, colframe=sectioncolor, fontupper=\footnotesize}
+% Card heading, section note, and "action ... keys" rows
+\newcommand{\cardtitle}[1]{\textbf{\color{sectioncolor}#1}}
+\newcommand{\sectionnote}[1]{{\footnotesize\color{mutedcolor}#1\par}\vspace{4pt}}
+\newcommand{\keyrow}[2]{#2\hfill\mbox{#1}}
+\newcommand{\keyline}[2]{\keyrow{\keys{#1}}{#2}}
 
-\newcommand{\keyline}[2]{\keys{#1}\,\textemdash\,#2}
+% Page header: title left, tagline right, accent rule below
+\newcommand{\sheetheader}[3]{%
+  {\LARGE\bfseries\color{#1}#2}\hfill{\small\color{mutedcolor}#3}\par
+  \vspace{5pt}{\color{#1}\hrule height 1.2pt}\vspace{4pt}%
+}
 
 % OS toggles
 \newif\ifmac
@@ -91,22 +100,19 @@
 \fi
 
 \begin{document}
-\setstretch{1.15}
+\color{inkcolor}
+\raggedcolumns
+\setstretch{1.35}
 
 \ifwin
 % ========== WINDOWS PAGE ==========
-\begin{center}
-{\LARGE\bfseries\color{windowscolor} Windows Productivity Cheat Sheet}\\[0.2em]
-{\small\color{gray} Small improvements compound into a big impact — Reduce RSI, distribute the workload}
-\end{center}
-
-\vspace{-0.2em}
+\sheetheader{windowscolor}{Windows Productivity Cheat Sheet}{Small improvements compound into a big impact — Reduce RSI, distribute the workload}
 
 \begin{multicols}{3}
 
 \section*{Core Philosophy}
 \begin{corebox}
-\textbf{Principles:}\\
+\cardtitle{Principles:}\\
 \textbullet{} 1--2 keystrokes to any app\\
 \textbullet{} Minimize mouse usage\\
 \textbullet{} Reduce friction
@@ -114,17 +120,17 @@
 
 \section*{Essential Shortcuts}
 \begin{windowsbox}
-\textbf{Launch \& Switch Apps}\\
-\keyline{Win}{Start menu \textemdash\,type to search}\\
-\keyline{Win+1-9}{Launch/show app. 1-9 maps to order in taskbar}\\
+\cardtitle{Launch \& Switch Apps}\\
+\keyline{Win}{Start menu, type to search}\\
+\keyline{Win+1-9}{Launch/show app by taskbar order}\\
 \keyline{Win+Shift+1-9}{Launch new instance}\\
-Hold \keys{Win}, tap \keys{1-9}\,\textemdash\,Cycle that app's windows\\
+\keyrow{hold \keys{Win}, tap \keys{1-9}}{Cycle app's windows}\\
 \keyline{Alt+Tab}{Switch apps}\\
-\keyline{Alt+Space}{Command Palette\textemdash{run commands and apps}}
+\keyline{Alt+Space}{Command Palette: run commands, apps}
 \end{windowsbox}
 
 \begin{windowsbox}
-\textbf{Window Controls}\\
+\cardtitle{Window Controls}\\
 \keyline{Win+Left}{Snap window left}\\
 \keyline{Win+Right}{Snap window right}\\
 \keyline{Win+Up}{Maximize window}\\
@@ -135,7 +141,7 @@ Hold \keys{Win}, tap \keys{1-9}\,\textemdash\,Cycle that app's windows\\
 \end{windowsbox}
 
 \begin{windowsbox}
-\textbf{Misc.}\\
+\cardtitle{Misc.}\\
 \keyline{Win+V}{Clipboard history}\\
 \keyline{Win+.}{Emoji panel}
 \end{windowsbox}
@@ -143,7 +149,7 @@ Hold \keys{Win}, tap \keys{1-9}\,\textemdash\,Cycle that app's windows\\
 \section*{Browser Productivity}
 
 \begin{windowsbox}
-\textbf{Tab Navigation}\\
+\cardtitle{Tab Navigation}\\
 \keyline{Ctrl+T}{New tab}\\
 \keyline{Ctrl+W}{Close tab}\\
 \keyline{Ctrl+Shift+T}{Reopen last closed tab}\\
@@ -154,12 +160,12 @@ Hold \keys{Win}, tap \keys{1-9}\,\textemdash\,Cycle that app's windows\\
 \end{windowsbox}
 
 \begin{windowsbox}
-\textbf{Page Actions}\\
+\cardtitle{Page Actions}\\
 \keyline{Ctrl+D}{Bookmark page}\\
 \keyline{Ctrl+R}{Refresh}\\
 \keyline{Ctrl+F}{Find on page}\\
 \keyline{F11}{Toggle fullscreen}\\
-\keys{F12}\,/\,\keys{Ctrl+Shift+I}\,\textemdash\,Open DevTools
+\keyrow{\keys{F12}\,/\,\keys{Ctrl+Shift+I}}{Open DevTools}
 \end{windowsbox}
 
 \section*{Microsoft Teams}
@@ -188,12 +194,12 @@ Hold \keys{Win}, tap \keys{1-9}\,\textemdash\,Cycle that app's windows\\
 
 
 \section*{PowerToys}
-\textit{\footnotesize Open source utilities from Microsoft\\\href{https://github.com/microsoft/PowerToys}{github.com/microsoft/PowerToys}}
+\sectionnote{Open source utilities from Microsoft\\\href{https://github.com/microsoft/PowerToys}{github.com/microsoft/PowerToys}}
 \begin{windowsbox}
-\keyline{Alt+Space}{Command Palette\textemdash{run commands and apps}}\\
+\keyline{Alt+Space}{Command Palette: run commands, apps}\\
 \keyline{Win+Shift+C}{Color Picker}\\
 \keyline{Win+Shift+M}{Screen Ruler}\\
-\keyline{Win+Shift+`}{FancyZones editor}\\
+\keyline{Win+Shift+\textasciigrave}{FancyZones editor}\\
 \textbf{FancyZones}\,\textemdash\,Create layouts for windows\\
 \textbf{Keyboard Manager}\,\textemdash\,Remap keys and create shortcuts\\
 \textit{...and more!}
@@ -201,12 +207,12 @@ Hold \keys{Win}, tap \keys{1-9}\,\textemdash\,Cycle that app's windows\\
 
 \section*{Window Managers}
 
-\textit{\footnotesize Stop manually arranging windows! Steeper learning curve}
+\sectionnote{Stop manually arranging windows! Steeper learning curve}
 
 \begin{windowsbox}
-\textbf{Open Source Tiling window managers}\\
-• \textbf{GlazeWM} - i3-inspired, YAML config\\
-• \textbf{Komorebi} - BSP tiling, advanced
+\cardtitle{Open Source Tiling window managers}\\
+\textbullet{} \textbf{GlazeWM} -- i3-inspired, YAML config\\
+\textbullet{} \textbf{Komorebi} -- BSP tiling, advanced
 \end{windowsbox}
 
 \end{multicols}
@@ -216,18 +222,13 @@ Hold \keys{Win}, tap \keys{1-9}\,\textemdash\,Cycle that app's windows\\
 
 \ifmac
 % ========== macOS PAGE ==========
-\begin{center}
-{\LARGE\bfseries\color{macoscolor} macOS Productivity Cheat Sheet}\\[0.2em]
-{\small\color{gray} Small improvements compound into a big impact — Reduce RSI, distribute the workload}
-\end{center}
-
-\vspace{-0.2em}
+\sheetheader{macoscolor}{macOS Productivity Cheat Sheet}{Small improvements compound into a big impact — Reduce RSI, distribute the workload}
 
 \begin{multicols}{3}
 
 \section*{Core Philosophy}
 \begin{corebox}
-\textbf{Principles:}\\
+\cardtitle{Principles:}\\
 \textbullet{} 1--2 keystrokes to any app\\
 \textbullet{} Minimize mouse usage\\
 \textbullet{} Reduce friction
@@ -235,7 +236,7 @@ Hold \keys{Win}, tap \keys{1-9}\,\textemdash\,Cycle that app's windows\\
 
 \section*{Essential Shortcuts}
 \begin{macbox}
-\textbf{Launch \& Switch Apps}\\
+\cardtitle{Launch \& Switch Apps}\\
 \keyline{Cmd+Space}{Spotlight / Raycast / Alfred}\\
 \keyline{Cmd+\textasciitilde}{Cycle that app's windows}\\
 \keyline{Cmd+Tab}{Switch apps}\\
@@ -243,26 +244,26 @@ Hold \keys{Win}, tap \keys{1-9}\,\textemdash\,Cycle that app's windows\\
 \end{macbox}
 
 \begin{macbox}
-\textbf{Window Controls}\\
+\cardtitle{Window Controls}\\
 \keyline{Ctrl+Cmd+F}{Toggle fullscreen}\\
 \keyline{Cmd+M}{Minimize}\\
 \keyline{Cmd+H}{Hide window}\\
 \keyline{Cmd+Q}{Quit app}
 \end{macbox}
 \begin{macbox}
-\textbf{Rectangle} \href{https://github.com/rxhanson/Rectangle}{github.com/rxhanson/Rectangle}\\
+\cardtitle{Rectangle} \href{https://github.com/rxhanson/Rectangle}{github.com/rxhanson/Rectangle}\\
 \keyline{Ctrl+Opt+Left/Right}{Snap window left/right}\\
 \keyline{Ctrl+Opt+Enter}{Maximize window}
 \end{macbox}
 \begin{macbox}
-\textbf{Raycast} \href{https://www.raycast.com}{raycast.com}\\
+\cardtitle{Raycast} \href{https://www.raycast.com}{raycast.com}\\
 \textbf{Tip:} Enable Hyper key in settings and assign hotkeys\\
 \keyline{Hyper+Left/Right}{Snap window left/right}\\
 \keyline{Hyper+Up}{Maximize window}
 \end{macbox}
 
 \begin{macbox}
-\textbf{Misc.}\\
+\cardtitle{Misc.}\\
 \keyline{Ctrl+Cmd+Space}{Emoji \& symbols}
 \end{macbox}
 
@@ -271,7 +272,7 @@ Hold \keys{Win}, tap \keys{1-9}\,\textemdash\,Cycle that app's windows\\
 \section*{Browser Productivity}
 
 \begin{macbox}
-\textbf{Tab Navigation}\\
+\cardtitle{Tab Navigation}\\
 \keyline{Cmd+T}{New tab}\\
 \keyline{Cmd+W}{Close tab}\\
 \keyline{Cmd+Shift+T}{Reopen last closed tab}\\
@@ -283,12 +284,12 @@ Hold \keys{Win}, tap \keys{1-9}\,\textemdash\,Cycle that app's windows\\
 \end{macbox}
 
 \begin{macbox}
-\textbf{Page Actions}\\
+\cardtitle{Page Actions}\\
 \keyline{Cmd+D}{Bookmark page}\\
 \keyline{Cmd+R}{Refresh}\\
 \keyline{Cmd+F}{Find on page}\\
 \keyline{Ctrl+Cmd+F}{Toggle fullscreen}\\
-\keys{F12}\,/\,\keys{Ctrl+Shift+I}\,\textemdash\,Open DevTools
+\keyrow{\keys{F12}\,/\,\keys{Cmd+Opt+I}}{Open DevTools}
 \end{macbox}
 
 \section*{Microsoft Teams}
@@ -320,24 +321,24 @@ Hold \keys{Win}, tap \keys{1-9}\,\textemdash\,Cycle that app's windows\\
 \end{macbox}
 
 \section*{Raycast}
-\textit{\footnotesize Suite of productivity tools \href{https://www.raycast.com}{raycast.com}}
+\sectionnote{Suite of productivity tools \href{https://www.raycast.com}{raycast.com}}
 \begin{macbox}
 \keyline{Cmd+Space}{Launch Raycast (rebind from Spotlight)}\\
 App launcher, window mgmt, keyboard shortcuts\\
 \textit{Alternatives:}\\
-\textbf{Alfred} \href{https://www.alfredapp.com/}{alfredapp.com} - suite of tools\\
-\textbf{Kanata} \href{https://github.com/jtroo/kanata}{github.com/jtroo/kanata}-  keyboard remapper\\
-\textbf{Maccy} \href{https://github.com/p0deje/Maccy}{github.com/p0deje/Maccy} - clipboard manager
+\textbf{Alfred} \href{https://www.alfredapp.com/}{alfredapp.com} -- suite of tools\\
+\textbf{Kanata} \href{https://github.com/jtroo/kanata}{github.com/jtroo/kanata} -- keyboard remapper\\
+\textbf{Maccy} \href{https://github.com/p0deje/Maccy}{github.com/p0deje/Maccy} -- clipboard manager
 \end{macbox}
 
 
 \section*{Window Managers}
 
-\textit{\footnotesize Stop manually arranging windows! Steeper learning curve}
+\sectionnote{Stop manually arranging windows! Steeper learning curve}
 \begin{macbox}
-\textbf{Open Source Tiling window managers}\\
-• \textbf{Aerospace} - i3-like, keyboard-driven\\
-• \textbf{yabai} - BSP tiling, advanced features
+\cardtitle{Open Source Tiling window managers}\\
+\textbullet{} \textbf{Aerospace} -- i3-like, keyboard-driven\\
+\textbullet{} \textbf{yabai} -- BSP tiling, advanced features
 \end{macbox}
 
 \end{multicols}
@@ -346,19 +347,15 @@ App launcher, window mgmt, keyboard shortcuts\\
 \ifmac\newpage\fi
 
 \ifincludeBonus
-\begin{center}
-    {\LARGE\bfseries\color{devcolor} Bonus for Developers}\\[0.2em]
-    {\normalsize\color{gray} Power tools and Vimium shortcuts}
-\end{center}
-
-\vspace{-0.2em}
+\setstretch{1.08}
+\sheetheader{devcolor}{Bonus for Developers}{Power tools and Vimium shortcuts}
 
 \begin{multicols}{3}
 
 \section*{Developer Essentials}
 
 \begin{devbox}
-\textbf{Terminal Multiplexer: tmux}\\
+\cardtitle{Terminal Multiplexer: tmux}\\
 \texttt{tmux new -s name}\,\textemdash\,New session\\
 \keyline{Ctrl+B, D}{Detach}\\
 \texttt{tmux attach}\,\textemdash\,Reattach\\
@@ -368,7 +365,7 @@ App launcher, window mgmt, keyboard shortcuts\\
 \end{devbox}
 
 \begin{devbox}
-\textbf{Fuzzy Finder: FZF}\\
+\cardtitle{Fuzzy Finder: FZF}\\
 \keyline{Ctrl+R}{Search history}\\
 Type \texttt{**} then press \keys{Tab}\,\textemdash\,File completion\\
 \keyline{Alt+C}{cd to directory}\\
@@ -376,7 +373,7 @@ Integrates with Vim, Git, tmux!
 \end{devbox}
 
 \begin{devbox}
-\textbf{Vim Motions}\\
+\cardtitle{Vim Motions}\\
 \texttt{hjkl}\,\textemdash\,Navigate\\
 \texttt{w/b}\,\textemdash\,Word forward/back\\
 \texttt{f/t}\,\textemdash\,Find/till character\\
@@ -384,34 +381,38 @@ Integrates with Vim, Git, tmux!
 \texttt{dd/yy/p}\,\textemdash\,Delete/yank/paste
 \end{devbox}
 
+\columnbreak
+
 \section*{Power Tools}
 
 \begin{devbox}
-\textbf{JSON: jq}\\
+\cardtitle{JSON: jq}\\
 \texttt{jq '.' file.json}\,\textemdash\,Pretty print\\
 \texttt{jq '.field' data.json}\,\textemdash\,Extract\\
 \texttt{jq '.[]' array.json}\,\textemdash\,Iterate
 \end{devbox}
 
 \begin{devbox}
-\textbf{Text Processing: sed}\\
+\cardtitle{Text Processing: sed}\\
 \texttt{sed 's/old/new/g'}\,\textemdash\,Replace all\\
 \texttt{sed '/pattern/d'}\,\textemdash\,Delete lines\\
 \texttt{sed -n '5,10p'}\,\textemdash\,Print range
 \end{devbox}
 
 \begin{devbox}
-\textbf{Find Files: find}\\
+\cardtitle{Find Files: find}\\
 \texttt{find . -name "*.js"}\,\textemdash\,By name\\
 \texttt{find . -type d}\,\textemdash\,Directories\\
 \texttt{find . -mtime -7}\,\textemdash\,Recent
 \end{devbox}
 
 \begin{devbox}
-\textbf{Parallel Processing}\\
+\cardtitle{Parallel Processing}\\
 \texttt{xargs -P 4}\,\textemdash\,4 parallel jobs\\
 \texttt{parallel -j +0}\,\textemdash\,Use all cores
 \end{devbox}
+
+\columnbreak
 
 \section*{Vimium}
 
